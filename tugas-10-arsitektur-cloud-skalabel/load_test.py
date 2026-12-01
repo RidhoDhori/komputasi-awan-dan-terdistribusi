@@ -17,6 +17,8 @@ CONCURRENCY = 30
 
 hasil = Counter()
 lock = threading.Lock()
+# Pembatas jumlah thread aktif bersamaan (dipakai di TODO 3)
+semaphore = threading.Semaphore(CONCURRENCY)
 
 
 def kirim_request():
@@ -30,10 +32,14 @@ def kirim_request():
             # yang kalian buat di app.py, lalu:
             # with lock:
             #     hasil[instance_id] += 1
-            pass
+            instance_id = body.split(":", 1)[1].strip()
+            with lock:
+                hasil[instance_id] += 1
     except Exception as e:
         with lock:
             hasil["ERROR"] += 1
+    finally:
+        semaphore.release()
 
 
 def main():
@@ -42,11 +48,12 @@ def main():
 
     threads = []
     for _ in range(TOTAL_REQUESTS):
+        # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
+        # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
+        semaphore.acquire()
         t = threading.Thread(target=kirim_request)
         threads.append(t)
         t.start()
-        # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
-        # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
 
     for t in threads:
         t.join()

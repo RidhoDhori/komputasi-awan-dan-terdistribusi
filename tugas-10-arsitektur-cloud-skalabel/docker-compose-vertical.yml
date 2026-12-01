@@ -1,0 +1,22 @@
+# Vertical scaling: 1 instance saja dengan batas resource lebih besar
+# Jalankan: docker compose -f docker-compose.vertical.yml up --build
+services:
+  app1:
+    build: ./app
+    environment:
+      - INSTANCE_ID=app1
+      - PORT=8000
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1g
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx-vertical.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app1
