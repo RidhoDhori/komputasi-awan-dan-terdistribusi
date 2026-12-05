@@ -35,4 +35,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 2026-12-06 | Gemini | Bagaimana cara dockernya bisa berjalan dan bagaimana cara agar buktinya bisa terkumpul? | Menjelaskan alur membangun dan menjalankan container dari `Dockerfile` (`docker build` dan `docker run`) dengan memasang package pendukung, menjadikan `provision.sh` sebagai *entrypoint* agar otomasi aktif saat container menyala, serta opsi mengumpulkan bukti eksekusi ke `bukti/` (misalnya menyalin `/opt/provision/provision.log` via `docker cp` atau *bind mount* `-v`, disertai tangkapan layar/output terminal proses otomasi). | Saran alur tersebut dipakai sebagai panduan langkah kerja untuk melengkapi `Dockerfile` dan `provision.sh` secara mandiri, menjalankan container di lokal, serta mengumpulkan output log (`/opt/provision/provision.log`) dan tangkapan layar eksekusi ke folder `bukti/`. |
