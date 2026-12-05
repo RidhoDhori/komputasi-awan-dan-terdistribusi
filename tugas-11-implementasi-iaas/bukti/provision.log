@@ -1,0 +1,11 @@
+2026-12-05 15:39:38 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-05 15:39:38 - Data simulasi dibuat di /data/penting
+2026-12-05 15:39:39 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-153938
+2026-12-05 15:39:39 - Backup awal selesai ke /data/backup
+2026-12-05 15:39:39 - Layanan cron aktif - backup otomatis dijadwalkan setiap 1 menit
+2026-12-05 15:39:39 - Provisioning selesai
+2026-12-05 15:40:01 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-154001
+2026-12-05 15:41:01 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-154101
+2026-12-05 15:42:01 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-154201
+2026-12-05 15:43:01 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-154301
+2026-12-05 15:44:01 - [BACKUP] Berhasil menyalin 2 file ke /data/backup/backup-20261205-154401
