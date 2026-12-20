@@ -52,3 +52,12 @@ tugas-13-saas-twelve-factor/
 Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — lihat [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Boleh bertanya ke AI daftar 12 faktor secara umum untuk orientasi; **tidak boleh** meminta AI menemukan pelanggaran di `bad_app.py` atau menuliskan isi `fixed_app.py` untuk kalian. Catat pemakaian AI di "Log Penggunaan AI" pada `JURNAL.md`.
 
 - `AUDIT-TEMPLATE.md` wajib menjelaskan **kenapa** menyimpan config di environment variable lebih baik daripada hardcoded — termasuk skenario konkret yang bisa gagal jika prinsip ini dilanggar (mis. kredensial ter-commit ke repo publik — akan dibahas lebih dalam di Tugas 14).
+
+## Ringkasan Hasil Audit
+
+Audit terhadap [`app/bad_app.py`](app/bad_app.py) menemukan pelanggaran pada ketiga prinsip fokus Twelve-Factor App:
+1. **Factor I (Codebase):** Nilai spesifik environment produksi dan mesin lokal tercampur di kode sumber sehingga satu codebase tidak dapat langsung di-deploy lintas lingkungan tanpa modifikasi.
+2. **Factor II (Dependencies):** Library eksternal `requests` diimpor tanpa deklarasi maupun penguncian versi di `requirements.txt`.
+3. **Factor III (Config):** Kredensial sensitif (`DATABASE_URL`, `PAYMENT_API_KEY`), URL endpoint payment gateway, dan path lokal macOS (`LOG_PATH`) ditulis secara hardcoded (serta `DATABASE_URL` dicetak mentah ke stdout).
+
+Seluruh pelanggaran telah diperbaiki pada [`app/fixed_app.py`](app/fixed_app.py) dan [`app/requirements.txt`](app/requirements.txt), dengan pemetaan lengkap serta analisis risiko pada [`AUDIT-TEMPLATE.md`](AUDIT-TEMPLATE.md).
