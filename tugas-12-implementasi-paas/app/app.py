@@ -8,10 +8,10 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-NAMA_KELOMPOK = "Kelompok_7"
+NAMA_KELOMPOK = "Kelompok-7-JosJis"
 
 # Tambahan: nama kelompok bisa diatur lewat environment variable di dashboard PaaS.
-NAMA_KELOMPOK = os.environ.get("NAMA_KELOMPOK", "Kelompok Kelompok_7")
+NAMA_KELOMPOK = os.environ.get("NAMA_KELOMPOK", "Kelompok-7-JosJis")
 
 # Tambahan: server PaaS umumnya memakai UTC, jadi waktu ditampilkan dalam WIB (UTC+7).
 WIB = datetime.timezone(datetime.timedelta(hours=7), "WIB")
