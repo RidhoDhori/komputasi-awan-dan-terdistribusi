@@ -1,24 +1,16 @@
 # Jurnal Proses — Tugas 12
  
 ## Platform PaaS dipilih
-- Nama platform & alasan: ...
-- Jawaban: PythonAnywhere. Akun Beginner gratis tanpa kartu kredit, mendukung Flask, dan web app tidak tidur di antara kunjungan.
+- Nama Platform dan alasannya: PythonAnywhere. Akun Beginner gratis tanpa kartu kredit, mendukung Flask, dan web app tidak tidur di antara kunjungan.
  
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: ...
- 
-### Langkah konfigurasi di dashboard (centang setelah dilakukan)
-- [ ] Daftar akun Beginner PythonAnywhere
-- [ ] Bash console: `git clone` repo
-- [ ] Buat virtualenv `tugas12` dan `pip install -r requirements.txt`
-- [ ] Web > Add a new web app > Manual configuration > Python 3.10
-- [ ] Isi Virtualenv: `tugas12`
-- [ ] Edit WSGI configuration file
-- [ ] Aktifkan Force HTTPS, klik Reload
-- [ ] Cek `/` dan `/health`, lihat error log
+- Error build/start yang ditemui dan cara mengatasinya: -
  
 ## Link aplikasi aktif
-- ...
+
+- URL: `https://ridhobintang890.pythonanywhere.com`
+- Health check: `https://ridhobintang890.pythonanywhere.com/health`
+
  
 ## Log Penggunaan AI (Level 2)
  
@@ -26,5 +18,5 @@
  
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 28/12/2026 | NO AI | ... | ... | ... |
  

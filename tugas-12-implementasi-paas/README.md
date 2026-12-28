@@ -70,10 +70,10 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 
 ## Link Aplikasi Aktif
 
-- URL: `https://USERNAME.pythonanywhere.com`
-- Health check: `https://USERNAME.pythonanywhere.com/health`
+- URL: `https://ridhobintang890.pythonanywhere.com`
+- Health check: `https://ridhobintang890.pythonanywhere.com/health`
 
-![Aplikasi diakses dari browser](bukti/aplikasi-live.png)
+![Aplikasi diakses dari browser](bukti/url_biasa.png)
 
 ## Menjalankan Lokal
 
