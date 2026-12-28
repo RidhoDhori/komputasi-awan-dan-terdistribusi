@@ -63,3 +63,60 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 
 - Karena hasil akhirnya adalah link publik yang bisa dicek langsung, dosen/asisten akan mengakses aplikasi kalian **secara langsung saat penilaian** — pastikan tetap aktif (tidak di-sleep karena tidak dipakai lama, atau kalian tahu cara membangunkannya) sampai jadwal penilaian selesai.
 - `JURNAL.md` wajib mencatat langkah konfigurasi apa saja yang dilakukan di dashboard platform (bukan cuma "klik deploy") beserta screenshot tiap langkah penting di `bukti/`.
+
+---
+
+# Hasil Pengerjaan
+
+## Link Aplikasi Aktif
+
+- URL: `ISI_URL_RENDER`
+- Health check: `ISI_URL_RENDER/health`
+
+![Aplikasi diakses dari browser](bukti/aplikasi-live.png)
+
+## Menjalankan Lokal
+
+```bash
+cd app
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python3 app.py
+# buka http://localhost:5000
+```
+
+## Konfigurasi Deploy (Render)
+
+| Pengaturan | Nilai |
+|---|---|
+| Root Directory | `tugas-12-implementasi-paas/app` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:app` |
+| Instance Type | Free |
+| Environment Variable | `NAMA_KELOMPOK` |
+
+## Tanggung Jawab Kami vs Platform
+
+| Area | PaaS (Render, Tugas 12) | IaaS (deploy manual, Tugas 11) |
+|---|---|---|
+| Kode `app.py` | Kami | Kami |
+| Dependensi Python | Kami menulis `requirements.txt`, Render memasangnya saat build | Kami memasang sendiri di server |
+| Patching OS | Render | Kami |
+| Runtime Python | Render menyediakan, kami bisa memilih versinya | Kami memasang dan memperbarui |
+| Web server dan proses | Kami cukup menulis start command gunicorn | Kami memasang gunicorn/Nginx dan mengatur agar otomatis restart |
+| Port dan jaringan | Render meneruskan trafik publik ke port aplikasi | Kami mengatur firewall dan port |
+| TLS/HTTPS | Otomatis dari Render | Kami memasang dan memperpanjang sertifikat |
+| Data dan konfigurasi rahasia | Kami | Kami |
+
+Pada studi kasus FoodGo, PaaS membuat pengembang cukup mengurus kode, dependensi, dan konfigurasi. Sebagai gantinya, kendali atas sistem operasi berkurang.
+
+## Jika Butuh Library Sistem Operasi Khusus
+
+Pada runtime Python bawaan PaaS, kami tidak memegang akses root, sehingga paket OS atau driver khusus (misalnya driver perangkat keras atau modul kernel) belum tentu bisa dipasang.
+
+- **Library level pengguna yang tidak tersedia** (misalnya pustaka pemrosesan media tertentu): pakai kontainer custom dengan Dockerfile, yang juga didukung Render.
+- **Driver atau modul kernel, akses perangkat keras, atau pengaturan jaringan tingkat rendah:** kontainer tidak cukup karena berbagi kernel dengan host. IaaS (Tugas 11) lebih tepat.
+
+## Keterbatasan Free Tier
+
+Layanan gratis Render tidur setelah 15 menit tanpa trafik dan butuh sekitar 1 menit untuk bangun. Filesystem lokal juga hilang saat restart atau deploy ulang. Buka URL aplikasi beberapa menit sebelum penilaian.
