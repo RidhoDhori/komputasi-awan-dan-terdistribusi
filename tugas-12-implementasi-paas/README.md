@@ -70,8 +70,8 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 
 ## Link Aplikasi Aktif
 
-- URL: `ISI_URL_RENDER`
-- Health check: `ISI_URL_RENDER/health`
+- URL: `https://USERNAME.pythonanywhere.com`
+- Health check: `https://USERNAME.pythonanywhere.com/health`
 
 ![Aplikasi diakses dari browser](bukti/aplikasi-live.png)
 
@@ -85,27 +85,27 @@ python3 app.py
 # buka http://localhost:5000
 ```
 
-## Konfigurasi Deploy (Render)
+## Konfigurasi Deploy (PythonAnywhere)
 
 | Pengaturan | Nilai |
 |---|---|
-| Root Directory | `tugas-12-implementasi-paas/app` |
-| Build Command | `pip install -r requirements.txt` |
-| Start Command | `gunicorn app:app` |
-| Instance Type | Free |
-| Environment Variable | `NAMA_KELOMPOK` |
+| Web app | Manual configuration, Python 3.10 |
+| Virtualenv | `tugas12` |
+| Dependensi | `pip install -r requirements.txt` di Bash console |
+| WSGI configuration file | isi dari `app/pythonanywhere_wsgi.py` |
+| Force HTTPS | Aktif |
 
 ## Tanggung Jawab Kami vs Platform
 
-| Area | PaaS (Render, Tugas 12) | IaaS (deploy manual, Tugas 11) |
+| Area | PaaS (PythonAnywhere, Tugas 12) | IaaS (deploy manual, Tugas 11) |
 |---|---|---|
 | Kode `app.py` | Kami | Kami |
-| Dependensi Python | Kami menulis `requirements.txt`, Render memasangnya saat build | Kami memasang sendiri di server |
-| Patching OS | Render | Kami |
-| Runtime Python | Render menyediakan, kami bisa memilih versinya | Kami memasang dan memperbarui |
-| Web server dan proses | Kami cukup menulis start command gunicorn | Kami memasang gunicorn/Nginx dan mengatur agar otomatis restart |
-| Port dan jaringan | Render meneruskan trafik publik ke port aplikasi | Kami mengatur firewall dan port |
-| TLS/HTTPS | Otomatis dari Render | Kami memasang dan memperpanjang sertifikat |
+| Dependensi Python | Kami memasang lewat `pip` di virtualenv | Kami memasang sendiri di server |
+| Patching OS | PythonAnywhere | Kami |
+| Runtime Python | PythonAnywhere menyediakan, kami memilih versinya | Kami memasang dan memperbarui |
+| Web server dan proses | PythonAnywhere menjalankan, kami hanya mengisi file WSGI dan klik Reload | Kami memasang gunicorn/Nginx dan mengatur restart |
+| Port dan jaringan | PythonAnywhere | Kami mengatur firewall dan port |
+| TLS/HTTPS | Sertifikat domain `pythonanywhere.com` disediakan, kami mengaktifkan Force HTTPS | Kami memasang dan memperpanjang sertifikat |
 | Data dan konfigurasi rahasia | Kami | Kami |
 
 Pada studi kasus FoodGo, PaaS membuat pengembang cukup mengurus kode, dependensi, dan konfigurasi. Sebagai gantinya, kendali atas sistem operasi berkurang.
@@ -114,9 +114,10 @@ Pada studi kasus FoodGo, PaaS membuat pengembang cukup mengurus kode, dependensi
 
 Pada runtime Python bawaan PaaS, kami tidak memegang akses root, sehingga paket OS atau driver khusus (misalnya driver perangkat keras atau modul kernel) belum tentu bisa dipasang.
 
-- **Library level pengguna yang tidak tersedia** (misalnya pustaka pemrosesan media tertentu): pakai kontainer custom dengan Dockerfile, yang juga didukung Render.
-- **Driver atau modul kernel, akses perangkat keras, atau pengaturan jaringan tingkat rendah:** kontainer tidak cukup karena berbagi kernel dengan host. IaaS (Tugas 11) lebih tepat.
+- **Paket Python biasa:** dipasang dengan `pip` di virtualenv.
+- **Paket OS atau library sistem yang tidak tersedia:** akun PythonAnywhere tidak memberi akses root dan tidak menjalankan kontainer custom, sehingga perlu pindah ke PaaS berbasis Docker atau ke IaaS (Tugas 11).
+- **Driver, modul kernel, atau akses perangkat keras:** IaaS (Tugas 11) lebih tepat.
 
-## Keterbatasan Free Tier
+## Keterbatasan Akun Gratis
 
-Layanan gratis Render tidur setelah 15 menit tanpa trafik dan butuh sekitar 1 menit untuk bangun. Filesystem lokal juga hilang saat restart atau deploy ulang. Buka URL aplikasi beberapa menit sebelum penilaian.
+Web app kedaluwarsa setelah 1 bulan jika tidak diperpanjang dari tab Web, CPU dibatasi 100 detik per hari, dan akses internet keluar hanya ke situs yang diizinkan.
